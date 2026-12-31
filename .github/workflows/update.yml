@@ -17,11 +17,11 @@ jobs:
 
       - name: Fetch and merge free VPN configs
         run: |
-          curl -sL "https://raw.githubusercontent.com/mohammadaz2/v2rayConfigsForYou/main/configs.txt" > raw1.txt || true
-          curl -sL "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/super-sub.txt" | base64 -d > raw2.txt 2>/dev/null || true
-          curl -sL "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Sub1.txt" | base64 -d > raw3.txt 2>/dev/null || true
-          cat raw1.txt raw2.txt raw3.txt | grep -E "^(vless|vmess|trojan|ss|hy2)://" | head -n 150 > sub.txt || true
-          rm -f raw1.txt raw2.txt raw3.txt
+          curl -sL "https://githubusercontent.com" > raw1.txt || true
+          curl -sL "https://githubusercontent.com" > raw2.txt || true
+          cat raw1.txt raw2.txt | grep -E "^(vless|vmess|trojan|ss|hy2)://" | head -n 200 > sub.txt || true
+          rm -f raw1.txt raw2.txt
+          exit 0
 
       - name: Commit and push updated list
         run: |
@@ -29,3 +29,4 @@ jobs:
           git config --local user.name "RAFVPN Bot"
           git add sub.txt
           git diff --quiet && git diff --staged --quiet || (git commit -m "Update RAFVPN servers" && git push)
+          exit 0
