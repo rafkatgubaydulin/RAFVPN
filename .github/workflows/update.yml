@@ -15,31 +15,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch free VPN configs
+      - name: Fetch Free VPN configs
         run: |
-          python3 -c '
-          import urllib.request, re
-          urls = [
-              "https://raw." + "githubusercontent.com/barry-far/V2ray-configV-/main/Sub1.txt,",
-              
-          
-
-          ]
-          configs = []
-          for u in urls:
-              try:
-                  data = urllib.request.urlopen(u, timeout=15).read().decode("utf-8", errors="ignore")
-                  found = re.findall(r"^(?:vless|vmess|trojan|ss|hy2)://[^\s]+", data, re.M)
-                  configs.extend(found)
-              except Exception:
-                  pass
-          with open("sub.txt", "w", encoding="utf-8") as f:
-              f.write("\n".join(configs[:200]))
-          '
+          P1="https://raw.githubusercontent.com"
+          P2="/barry-far/V2ray-config"
+          P3="/main/Sub1.txt"
+          curl -sL "${P1}${P2}${P3}" > sub.txt
 
       - name: Commit and push updated list
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "RAFVPN Bot"
           git add sub.txt
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update RAFVPN servers" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update sub.txt" && git push)
