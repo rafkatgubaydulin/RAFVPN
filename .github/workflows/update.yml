@@ -17,9 +17,9 @@ jobs:
 
       - name: Fetch and merge free VPN configs
         run: |
-          curl -sL "https://githubusercontent.com" > raw1.txt
-          curl -sL "https://githubusercontent.com" > raw2.txt
-          cat raw1.txt raw2.txt | grep -E "^(vless|vmess|trojan|ss)://" | head -n 150 > sub.txt
+          curl -sL "https://githubusercontent.com" > raw1.txt || true
+          curl -sL "https://githubusercontent.com" | base64 -d > raw2.txt 2>/dev/null || true
+          cat raw1.txt raw2.txt | grep -E "^(vless|vmess|trojan|ss)://" | head -n 150 > sub.txt || true
           rm -f raw1.txt raw2.txt
 
       - name: Commit and push updated list
