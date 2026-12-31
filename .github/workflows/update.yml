@@ -1,30 +1,34 @@
-name: Update RAFVPN Servers
+name: Update RAFVPN Subscription
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '0 */6 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  build:
+  update:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch Free VPN configs
+      - name: Fetch and encode subscription
         run: |
-          P1="https://raw.githubusercontent.com"
-          P2="/barry-far/V2ray-config"
-          P3="/main/Sub1.txt"
-          curl -sL "${P1}${P2}${P3}" > sub.txt
+          DOMAIN="raw.githubusercontent.com"
+          PATH_URL="barry-far/V2ray-config/main/Sub1.txt"
+          curl -s "https://${DOMAIN}/${PATH_URL}" | grep -v "^#" | base64 -w 0 > encoded.txt
+          echo "#profile-title: base64:$(echo -n '🛡️ RAFVPN' | base64 -w 0)" > sub.txt
+          echo "#profile-update-interval: 6" >> sub.txt
+          cat encoded.txt >> sub.txt
+          rm encoded.txt
 
-      - name: Commit and push updated list
+
+      - name: Commit and push changes
         run: |
           git config --local user.email "action@github.com"
-          git config --local user.name "RAFVPN Bot"
+          git config --local user.name "GitHub Action"
           git add sub.txt
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update sub.txt" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update RAFVPN subscription" && git push)
