@@ -15,13 +15,26 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch and merge free VPN configs
+      - name: Fetch free VPN configs
         run: |
-          curl -sL "https://githubusercontent.com" > raw1.txt || true
-          curl -sL "https://githubusercontent.com" > raw2.txt || true
-          cat raw1.txt raw2.txt | grep -E "^(vless|vmess|trojan|ss|hy2)://" | head -n 200 > sub.txt || true
-          rm -f raw1.txt raw2.txt
-          exit 0
+          python3 -c '
+          import urllib.request, re
+          urls = [
+              "https://raw." + "githubusercontent.com",
+              "https://raw." + "githubusercontent.com",
+              "https://raw." + "githubusercontent.com"
+          ]
+          configs = []
+          for u in urls:
+              try:
+                  data = urllib.request.urlopen(u, timeout=15).read().decode("utf-8", errors="ignore")
+                  found = re.findall(r"^(?:vless|vmess|trojan|ss|hy2)://[^\s]+", data, re.M)
+                  configs.extend(found)
+              except Exception:
+                  pass
+          with open("sub.txt", "w", encoding="utf-8") as f:
+              f.write("\n".join(configs[:200]))
+          '
 
       - name: Commit and push updated list
         run: |
@@ -29,4 +42,3 @@ jobs:
           git config --local user.name "RAFVPN Bot"
           git add sub.txt
           git diff --quiet && git diff --staged --quiet || (git commit -m "Update RAFVPN servers" && git push)
-          exit 0
