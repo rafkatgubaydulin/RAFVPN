@@ -17,10 +17,11 @@ jobs:
 
       - name: Fetch and merge free VPN configs
         run: |
-          curl -sL "https://githubusercontent.com" > raw1.txt || true
-          curl -sL "https://githubusercontent.com" | base64 -d > raw2.txt 2>/dev/null || true
-          cat raw1.txt raw2.txt | grep -E "^(vless|vmess|trojan|ss)://" | head -n 150 > sub.txt || true
-          rm -f raw1.txt raw2.txt
+          curl -sL "https://raw.githubusercontent.com/mohammadaz2/v2rayConfigsForYou/main/configs.txt" > raw1.txt || true
+          curl -sL "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/super-sub.txt" | base64 -d > raw2.txt 2>/dev/null || true
+          curl -sL "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Sub1.txt" | base64 -d > raw3.txt 2>/dev/null || true
+          cat raw1.txt raw2.txt raw3.txt | grep -E "^(vless|vmess|trojan|ss|hy2)://" | head -n 150 > sub.txt || true
+          rm -f raw1.txt raw2.txt raw3.txt
 
       - name: Commit and push updated list
         run: |
