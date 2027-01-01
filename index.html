@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAFVPN — Secure Private Tunnel</title>
+  
+  <style>
+    :root {
+      --bg: #09090b;
+      --card: #121215;
+      --border: #27272a;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --btn-bg: #fafafa;
+      --btn-text: #09090b;
+      --badge-bg: #18181b;
+    }
+    [data-theme="light"] {
+      --bg: #fafafa;
+      --card: #ffffff;
+      --border: #e4e4e7;
+      --text: #09090b;
+      --muted: #71717a;
+      --btn-bg: #09090b;
+      --btn-text: #fafafa;
+      --badge-bg: #f4f4f5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 40px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .container { width: 100%; max-width: 480px; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; letter-spacing: 0.5px; }
+    .theme-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .hero { text-align: center; margin-bottom: 28px; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--badge-bg);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
+    h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .primary-btn {
+      width: 100%;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border: none;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      margin-bottom: 10px;
+    }
+    .secondary-btn {
+      width: 100%;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .link-box {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .link-input {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-family: monospace;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .copy-btn {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border: none;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    .plat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .plat-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .plat-desc { font-size: 11px; color: var(--muted); }
+    .metrics {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    footer { text-align: center; font-size: 11px; color: var(--muted); margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        RAFVPN
+      </div>
+      <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">День / Ночь</button>
+    </header>
+
+    <div class="hero">
+      <div class="status-pill"><span class="dot"></span> Encrypted • Auto-Updating</div>
+      <h1>SECURE YOUR TRAFFIC</h1>
+      <p class="subtitle">Высокоскоростной защищённый туннель. Автообновление серверов каждые 6 часов.</p>
+    </div>
+
+    <div class="card">
+      <a href="#" id="mainActionBtn" class="primary-btn">⚡ Подключить в 1 клик (Hiddify)</a>
+      <a href="#" id="downloadClientBtn" class="secondary-btn" target="_blank">Скачать клиент для вашего устройства</a>
+    </div>
+
+    <div class="card">
+      <span class="label">Ссылка подписки (если нужно вручную)</span>
+      <div class="link-box">
+        <div class="link-input" id="subLinkText"></div>
+        <button class="copy-btn" onclick="copySub()" id="copyBtn">Копировать</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <a href="https://github.com" target="_blank" class="plat-card">
+        <div class="plat-title">Android</div>
+        <div class="plat-desc">Прямой APK</div>
+      </a>
+      <a href="https://apple.com" target="_blank" class="plat-card">
+        <div class="plat-title">iOS / Mac</div>
+        <div class="plat-desc">App Store</div>
+      </a>
+      <a href="https://github.com" target="_blank" class="plat-card">
+        <div class="plat-title">Windows</div>
+        <div class="plat-desc">Установщик</div>
+      </a>
+    </div>
+
+    <div class="metrics">
+      <span>STATUS: <b>ONLINE</b></span>
+      <span>UPTIME: <b>99.98%</b></span>
+      <span>SYNC: <b>6H AUTO</b></span>
+    </div>
+
+    <a href="https://t.me" id="tgSupportBtn" target="_blank" class="secondary-btn" style="margin-bottom: 16px;">
+      Telegram канал и поддержка ↗
+    </a>
+
+    <footer>RAFVPN // SECURE TUNNEL ARCHITECTURE © 2027</footer>
+  </div>
+
+  <script>
+    const USER = "rafkatgubaydulin";
+    const REPO = "RAFVPN";
+    const SUB_URL = "https://raw." + "githubusercontent.com/" + USER + "/" + REPO + "/refs/heads/main/sub.txt";
+    const IMPORT_URL = "hiddify://import/" + SUB_URL + "#RAFVPN";
+
+    document.getElementById("subLinkText").textContent = SUB_URL;
+    document.getElementById("mainActionBtn").href = IMPORT_URL;
+
+    const ua = navigator.userAgent.toLowerCase();
+    const dlBtn = document.getElementById("downloadClientBtn");
+    if (/iphone|ipad|ipod/.test(ua)) {
+      dlBtn.textContent = "1. Установить Hiddify из App Store (iOS)";
+      
+          dlBtn.href = "https://apps." + "apple.com";
+    } else if (/android/.test(ua)) {
+      dlBtn.textContent = "1. Скачать APK-клиент напрямую (Android)";
+      dlBtn.href = "https://github." + "com/hiddify/hiddify-app/releases/latest";
+    } else {
+      dlBtn.textContent = "1. Скачать клиент для компьютера (Windows / macOS)";
+    
+    }
+
+
+    function copySub() {
+      navigator.clipboard.writeText(SUB_URL);
+      const btn = document.getElementById("copyBtn");
+      btn.textContent = "Готово ✓";
+      setTimeout(() => btn.textContent = "Копировать", 2000);
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", current === "light" ? "dark" : "light");
+    }
+
+    if (window.Telegram && window.Telegram.WebApp) {
+      window.Telegram.WebApp.ready();
+      window.Telegram.WebApp.expand();
+    }
+  </script>
+</body>
+</html>
