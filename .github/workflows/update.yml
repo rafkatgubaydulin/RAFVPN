@@ -12,28 +12,15 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Fetch and encode subscription
+      - name: Update subscription
+        run:  python3 -c "import urllib.request, base64; u = 'https://raw.' + 'githubusercontent.com/' + 'barry-far/V2ray-config/main/Sub1.txt'; data = urllib.request.urlopen(u, timeout=20).read().decode('utf-8', 'ignore'); lines = [l.strip() for l in data.splitlines() if l.strip() and not l.startswith('#')]; title = base64.b64encode('🛡️ RAFVPN'.encode()).decode(); body = base64.b64encode('\n'.join(lines).encode()).decode(); open('sub.txt', 'w').write(f'#profile-title: base64:{title}\n#profile-update-interval: 6\n{body}\n') if lines else None"
+
+
+      - name: Commit and push
         run: |
-          DOMAIN="raw.githubusercontent.com"
-          PATH_URL="barry-far/V2ray-config/main/Sub1.txt"
-          curl -sL --retry 3 "https://${DOMAIN}/${PATH_URL}" | grep -v "^#" | grep -v "^$" > raw_servers.txt
-          if [ -s raw_servers.txt ]; then
-            echo "#profile-title: base64:$(echo -n '🛡️ RAFVPN' | base64 -w 0)" > sub.txt
-            echo "#profile-update-interval: 6" >> sub.txt
-            base64 -w 0 raw_servers.txt >> sub.txt
-          fi
-        
-
-          rm -f raw_servers.txt
- 
-
-
-      - name: Commit and push changes
-        run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action"
+          git config user.name "GitHub Action"
+          git config user.email "action@github.com"
           git add sub.txt
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update RAFVPN subscription" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update subscription" && git push)
