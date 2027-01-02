@@ -13,14 +13,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Update subscription
-        run:  python3 -c "import urllib.request, base64; u = 'https://raw.' + 'githubusercontent.com/' + 'barry-far/V2ray-config/main/Sub1.txt'; data = urllib.request.urlopen(u, timeout=20).read().decode('utf-8', 'ignore'); lines = [l.strip() for l in data.splitlines() if l.strip() and not l.startswith('#')]; title = base64.b64encode('🛡️ RAFVPN'.encode()).decode(); body = base64.b64encode('\n'.join(lines).encode()).decode(); open('sub.txt', 'w').write(f'#profile-title: base64:{title}\n#profile-update-interval: 6\n{body}\n') if lines else None"
-
-
-      - name: Commit and push
-        run: |
+      - run: python3 update.py
+      - run: |
           git config user.name "GitHub Action"
           git config user.email "action@github.com"
           git add sub.txt
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update subscription" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update" && git push)
