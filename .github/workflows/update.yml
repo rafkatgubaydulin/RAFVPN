@@ -17,13 +17,17 @@ jobs:
 
       - name: Fetch and encode subscription
         run: |
+              
           DOMAIN="raw.githubusercontent.com"
           PATH_URL="barry-far/V2ray-config/main/Sub1.txt"
-          curl -s "https://${DOMAIN}/${PATH_URL}" | grep -v "^#" | base64 -w 0 > encoded.txt
-          echo "#profile-title: base64:$(echo -n '🛡️ RAFVPN' | base64 -w 0)" > sub.txt
-          echo "#profile-update-interval: 6" >> sub.txt
-          cat encoded.txt >> sub.txt
-          rm encoded.txt
+          curl -sL --retry 3 "https://${DOMAIN}/${PATH_URL}" | grep -v "^#" | grep -v "^$" > raw_servers.txt
+          if [ -s raw_servers.txt ]; then
+            echo "#profile-title: base64:$(echo -n '🛡️ RAFVPN' | base64 -w 0)" > sub.txt
+            echo "#profile-update-interval: 6" >> sub.txt
+            base64 -w 0 raw_servers.txt >> sub.txt
+          fi
+          rm -f raw_servers.txt
+ 
 
 
       - name: Commit and push changes
