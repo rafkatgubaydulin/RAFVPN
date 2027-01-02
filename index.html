@@ -238,11 +238,22 @@
     <footer>RAFVPN // SECURE TUNNEL ARCHITECTURE © 2027</footer>
   </div>
 
-  <script>
-    const USER = "rafkatgubaydulin";
+          const USER = "rafkatgubaydulin";
     const REPO = "RAFVPN";
     const SUB_URL = "https://raw." + "githubusercontent.com/" + USER + "/" + REPO + "/refs/heads/main/sub.txt";
-    const IMPORT_URL = "hiddify://import/" + SUB_URL + "#RAFVPN";
+
+    
+
+        const IMPORT_URL = "hiddify://import/" + SUB_URL + "#" + encodeURIComponent("🛡️ RAFVPN");
+    const mainBtn = document.getElementById("mainActionBtn");
+    mainBtn.href = IMPORT_URL;
+    mainBtn.addEventListener("click", function(e) {
+      if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openLink) {
+        e.preventDefault();
+        window.Telegram.WebApp.openLink(IMPORT_URL);
+      }
+    });
+
 
     document.getElementById("subLinkText").textContent = SUB_URL;
     document.getElementById("mainActionBtn").href = IMPORT_URL;
